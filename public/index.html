@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Pay · Paystack</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+  <!-- Live activity feed (animated, masked numbers) -->
+  <div id="feed" class="feed" aria-live="polite" aria-label="Live activity"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="badge">🔒 Secured by Paystack</div>
+      <h1>Make a Payment</h1>
+      <p class="sub">Pay securely and manage withdrawals. All phone numbers are masked for privacy.</p>
+    </header>
+
+    <!-- PAYMENT -->
+    <section class="card" id="payCard">
+      <h2>Pay <span class="muted">($<span id="payRangeMin">15</span>–$<span id="payRangeMax">50</span>)</span></h2>
+
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+      </label>
+
+      <div class="presets" id="presets"></div>
+
+      <label class="field">
+        <span>Amount: <strong id="amountLabel">$15</strong></span>
+        <input type="range" id="amount" min="15" max="50" step="1" value="15" />
+      </label>
+
+      <button class="btn primary" id="payBtn">Pay <span id="payBtnAmount">$15</span></button>
+      <p class="status" id="payStatus"></p>
+    </section>
+
+    <!-- WITHDRAWAL -->
+    <section class="card" id="withdrawCard">
+      <h2>Withdraw <span class="muted">(KES <span id="wRangeMin">3,000</span>–<span id="wRangeMax">15,000</span>)</span></h2>
+
+      <label class="field">
+        <span>Recipient name</span>
+        <input type="text" id="wName" placeholder="Full name" autocomplete="name" />
+      </label>
+
+      <label class="field">
+        <span>Phone / account number</span>
+        <input type="tel" id="wAccount" placeholder="07XX XXX XXX" autocomplete="tel" />
+      </label>
+
+      <label class="field">
+        <span>Provider / bank code</span>
+        <input type="text" id="wBank" placeholder="e.g. MPESA" />
+      </label>
+
+      <label class="field">
+        <span>Amount: <strong id="wAmountLabel">KES 3,000</strong></span>
+        <input type="range" id="wAmount" min="3000" max="15000" step="500" value="3000" />
+      </label>
+
+      <button class="btn" id="withdrawBtn">Request withdrawal</button>
+      <p class="status" id="withdrawStatus"></p>
+    </section>
+
+    <footer class="foot">
+      <span id="demoNote" hidden>⚠ Activity feed is showing <strong>demo</strong> data — wire it to real transactions before going live.</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
